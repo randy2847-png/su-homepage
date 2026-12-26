@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리드앤·에스유부동산중개법인</title>
+<meta name="description" content="고급주택과 빌딩의 매매, 임대, 분양을 상담하고 중개합니다.">
+<meta name="robots" content="noindex"><!-- 실제 매물과 회사 정보를 넣은 뒤 이 줄을 지우면 검색에 노출됩니다 -->
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<header id="header"></header>
+<noscript><p class="sample-note">이 홈페이지는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
+<main>
+<section class="hero" aria-label="주요 안내">
+  <div class="slide on"><img src="assets/img/lounge.webp" alt=""><div class="plate"><h1>살 집도 투자할 건물도 조건부터 함께 정리합니다</h1><p>리드앤이 상담하고, 에스유부동산중개법인이 중개합니다.</p><a class="btn sand" href="list.html">전체 매물 보기</a></div></div>
+  <div class="slide"><img src="assets/img/facade.webp" alt=""><div class="plate"><h2>새로 짓는 집을 먼저 살펴보세요</h2><p>분양 중인 고급아파트와 타운하우스를 모았습니다.</p><a class="btn sand" href="list.html?c=presale">분양매물 보기</a></div></div>
+  <div class="slide"><img src="assets/img/corner.webp" alt=""><div class="plate"><h2>빌딩은 숫자와 입지를 같이 봅니다</h2><p>통건물 매매부터 사무실 한 층 임대까지 확인하세요.</p><a class="btn sand" href="list.html?c=building">빌딩 매물 보기</a></div></div>
+  <div class="controls"><button type="button" class="prev">이전</button><div class="dots"><button type="button" aria-label="첫 번째 안내"></button><button type="button" aria-label="두 번째 안내"></button><button type="button" aria-label="세 번째 안내"></button></div><button type="button" class="next">다음</button></div>
+</section>
+<form id="quick-search" class="wrap" aria-label="빠른 매물 찾기">
+  <label class="field">거래 유형<select name="deal" id="q-deal"></select></label>
+  <label class="field">매물 종류<select name="kind" id="q-kind"></select></label>
+  <label class="field">지역<select name="gu" id="q-gu"></select></label>
+  <button class="btn" type="submit">매물 찾기</button><a class="btn line" href="list.html#filter-box">상세검색</a>
+</form>
+<section class="wrap sec"><div class="sec-head"><h2>지역별 매물</h2><a id="area-more" href="list.html">모두 보기</a></div>
+  <div class="tabs" id="area-tabs" role="tablist" aria-label="지역"></div><div class="grid three" id="area-panel" role="tabpanel"></div></section>
+<section class="wrap sec"><div class="sec-head"><h2>추천매매</h2><a href="list.html?c=reco-sale">추천매매 모두 보기</a></div><div class="grid four" id="reco-sale"></div></section>
+<section class="wrap sec"><div class="sec-head"><h2>추천임대</h2><a href="list.html?c=reco-rent">추천임대 모두 보기</a></div><div class="grid four" id="reco-rent"></div></section>
+<section class="firms"><div class="wrap"><h2>상담과 중개를 두 회사가 나누어 맡습니다</h2><div class="pair">
+  <div class="firm"><div class="plate"><img src="assets/img/logo-reid.png" alt="REID &"></div><h3>(주)리드앤</h3><p>부동산 컨설팅 회사입니다. 무엇을 왜 사고파는지, 조건과 순서를 먼저 정리합니다.</p><a class="btn line" href="company.html#reid">리드앤 소개</a></div>
+  <div class="firm"><div class="plate"><img src="assets/img/logo-su.png" alt="SU"></div><h3>(주)에스유부동산중개법인</h3><p>부동산 중개법인입니다. 매물을 확인하고 매매와 임대 계약을 중개합니다.</p><a class="btn line" href="company.html#su">에스유 소개</a></div>
+</div></div></section>
+<section class="wrap sec"><div class="sec-head"><h2>빌딩매매/임대</h2><a href="list.html?c=building">빌딩 매물 모두 보기</a></div><div class="grid three" id="buildings"></div></section>
+<section class="wrap sec"><div class="sec-head"><h2>거래 전에 읽어보세요</h2><a href="magazine.html">매거진 모두 보기</a></div><div class="reads" id="home-articles"></div></section>
+<div class="wrap"><section class="plate ask"><div><h2>찾는 집이 없거나 내놓을 집이 있나요?</h2><p>조건을 적어 주시면 그 내용으로 상담을 시작합니다.</p></div><div><a class="btn sand" href="request.html">매물 찾기 의뢰</a><a class="btn line" href="request.html?who=own">내 매물 내놓기</a></div></section></div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
