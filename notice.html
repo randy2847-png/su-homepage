@@ -9,18 +9,20 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Oswald:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body data-page="notice">
 <header id="header"></header>
 <noscript><p class="sample-note">이 홈페이지는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
 <main>
-<div class="wrap page"><h1>공지사항</h1><div id="notices"></div></div>
+<section data-hero></section>
+<div class="mid"><h1 class="bar kr">공지사항</h1><form class="find" id="find" style="margin-top:44px"><select name="field" aria-label="검색 범위"><option value="title">제목</option><option value="all">제목+내용</option></select><input class="inp" name="q" type="search" aria-label="공지사항 검색어"><button class="solid" type="submit">검색하기</button></form>
+<table class="board"><thead><tr><th scope="col">번호</th><th scope="col">제목</th><th scope="col">글쓴이</th><th scope="col">날짜</th></tr></thead><tbody id="notices"></tbody></table></div>
 </main>
 <footer id="footer"></footer>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

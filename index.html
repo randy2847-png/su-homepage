@@ -9,40 +9,31 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Oswald:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body data-page="home">
 <header id="header"></header>
 <noscript><p class="sample-note">이 홈페이지는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
 <main>
-<section class="hero" aria-label="주요 안내">
-  <div class="slide on"><img src="assets/img/lounge.webp" alt=""><div class="plate"><h1>살 집도 투자할 건물도 조건부터 함께 정리합니다</h1><p>리드앤이 상담하고, 에스유부동산중개법인이 중개합니다.</p><a class="btn sand" href="list.html">전체 매물 보기</a></div></div>
-  <div class="slide"><img src="assets/img/facade.webp" alt=""><div class="plate"><h2>새로 짓는 집을 먼저 살펴보세요</h2><p>분양 중인 고급아파트와 타운하우스를 모았습니다.</p><a class="btn sand" href="list.html?c=presale">분양매물 보기</a></div></div>
-  <div class="slide"><img src="assets/img/corner.webp" alt=""><div class="plate"><h2>빌딩은 숫자와 입지를 같이 봅니다</h2><p>통건물 매매부터 사무실 한 층 임대까지 확인하세요.</p><a class="btn sand" href="list.html?c=building">빌딩 매물 보기</a></div></div>
-  <div class="controls"><button type="button" class="prev">이전</button><div class="dots"><button type="button" aria-label="첫 번째 안내"></button><button type="button" aria-label="두 번째 안내"></button><button type="button" aria-label="세 번째 안내"></button></div><button type="button" class="next">다음</button></div>
-</section>
-<form id="quick-search" class="wrap" aria-label="빠른 매물 찾기">
-  <label class="field">거래 유형<select name="deal" id="q-deal"></select></label>
-  <label class="field">매물 종류<select name="kind" id="q-kind"></select></label>
-  <label class="field">지역<select name="gu" id="q-gu"></select></label>
-  <button class="btn" type="submit">매물 찾기</button><a class="btn line" href="list.html#filter-box">상세검색</a>
-</form>
-<section class="wrap sec"><div class="sec-head"><h2>지역별 매물</h2><a id="area-more" href="list.html">모두 보기</a></div>
-  <div class="tabs" id="area-tabs" role="tablist" aria-label="지역"></div><div class="grid three" id="area-panel" role="tabpanel"></div></section>
-<section class="wrap sec"><div class="sec-head"><h2>추천매매</h2><a href="list.html?c=reco-sale">추천매매 모두 보기</a></div><div class="grid four" id="reco-sale"></div></section>
-<section class="wrap sec"><div class="sec-head"><h2>추천임대</h2><a href="list.html?c=reco-rent">추천임대 모두 보기</a></div><div class="grid four" id="reco-rent"></div></section>
-<section class="firms"><div class="wrap"><h2>상담과 중개를 두 회사가 나누어 맡습니다</h2><div class="pair">
-  <div class="firm"><div class="plate"><img src="assets/img/logo-reid.png" alt="REID &"></div><h3>(주)리드앤</h3><p>부동산 컨설팅 회사입니다. 무엇을 왜 사고파는지, 조건과 순서를 먼저 정리합니다.</p><a class="btn line" href="company.html#reid">리드앤 소개</a></div>
-  <div class="firm"><div class="plate"><img src="assets/img/logo-su.png" alt="SU"></div><h3>(주)에스유부동산중개법인</h3><p>부동산 중개법인입니다. 매물을 확인하고 매매와 임대 계약을 중개합니다.</p><a class="btn line" href="company.html#su">에스유 소개</a></div>
-</div></div></section>
-<section class="wrap sec"><div class="sec-head"><h2>빌딩매매/임대</h2><a href="list.html?c=building">빌딩 매물 모두 보기</a></div><div class="grid three" id="buildings"></div></section>
-<section class="wrap sec"><div class="sec-head"><h2>거래 전에 읽어보세요</h2><a href="magazine.html">매거진 모두 보기</a></div><div class="reads" id="home-articles"></div></section>
-<div class="wrap"><section class="plate ask"><div><h2>찾는 집이 없거나 내놓을 집이 있나요?</h2><p>조건을 적어 주시면 그 내용으로 상담을 시작합니다.</p></div><div><a class="btn sand" href="request.html">매물 찾기 의뢰</a><a class="btn line" href="request.html?who=own">내 매물 내놓기</a></div></section></div>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">리드앤·에스유부동산중개법인</h1>
+<section data-hero></section>
+<section class="wide sec"><div class="title"><p class="en">Landmark <b>selection</b></p><h2 class="ko" style="font-weight:400">지역별 매물</h2><p class="desc">서울 주요 지역의 매물을 지역별로 모았습니다.</p><a class="round-btn" id="area-more" href="list.html">VIEW ALL PROPERTIES →</a></div><div class="tabs" id="area-tabs" role="tablist" aria-label="지역"></div><div class="grid" id="area-panel" role="tabpanel"></div></section>
+<section class="wide sec"><div class="title"><p class="en">Premium <b>sales</b></p><h2 class="ko" style="font-weight:400">추천매매</h2><p class="desc">리드앤과 에스유가 고른 매매 매물입니다.</p><a class="round-btn" href="list.html?c=reco-sale">VIEW ALL PROPERTIES →</a></div><div class="grid" id="reco-sale"></div></section>
+<section class="wide sec"><div class="title"><p class="en">Premium <b>lease</b></p><h2 class="ko" style="font-weight:400">추천임대</h2><p class="desc">전세와 월세로 들어갈 수 있는 매물입니다.</p><a class="round-btn" href="list.html?c=reco-rent">VIEW ALL PROPERTIES →</a></div><div class="grid" id="reco-rent"></div></section>
+<section class="wide sec"><div class="title"><p class="en">New build <b>collection</b></p><h2 class="ko" style="font-weight:400">신축 분양관</h2><p class="desc">분양 중인 매물을 모았습니다.</p><a class="round-btn" href="list.html?c=presale">VIEW ALL PROPERTIES →</a></div><div class="grid" id="presale"></div></section>
+<section class="wide sec"><div class="title"><p class="en">Property <b>categories</b></p><h2 class="ko" style="font-weight:400">종류별 매물</h2><p class="desc">빌라, 아파트, 주택, 오피스텔, 빌딩을 종류별로 확인하세요.</p><a class="round-btn" id="kind-more" href="list.html">VIEW ALL PROPERTIES →</a></div><div class="tabs" id="kind-tabs" role="tablist" aria-label="매물 종류"></div><div class="grid" id="kind-panel" role="tabpanel"></div></section>
+<section class="dark" style="--photo:url(../img/facade.webp)"><div class="mid"><div class="title"><h2 class="en">About our <b>group</b></h2><p>상담은 리드앤이, 중개는 에스유부동산중개법인이 맡습니다.</p></div><div class="films"><a href="company.html#reid"><div class="plate"><img src="assets/img/logo-reid-t.png" alt="REID &"></div><p>(주)리드앤 소개</p></a><a href="company.html#su"><div class="plate"><img src="assets/img/logo-su-t.png" alt="SU"></div><p>(주)에스유부동산중개법인 소개</p></a></div></div></section>
+<section class="wide sec"><div class="title"><h2 class="en">Reid & su <b>magazine</b></h2><p class="desc">집과 건물을 거래하기 전에 알아두면 좋은 내용입니다.</p><a class="round-btn" href="magazine.html">GO TO MAGAZINE →</a></div><div class="reel"><div class="reel-side"><span>REID & SU<br>MAGAZINE</span><div><button type="button" id="reel-prev" aria-label="이전 글"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><button type="button" id="reel-next" aria-label="다음 글"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button></div></div><div class="track" id="home-articles" tabindex="0" role="region" aria-label="매거진 글 목록"></div></div></section>
+<section class="dark" style="--photo:url(../img/skyline.webp)"><div class="wide"><div class="title"><h2 class="en">Our <b>service</b></h2><p>두 회사가 맡는 일을 소개합니다.</p></div><div class="team">
+<article><img src="assets/img/meeting-s.webp" alt="" loading="lazy"><h3>부동산 컨설팅</h3><p>(주)리드앤</p><p>예산과 일정, 우선순위를 정리하고 어떤 매물을 볼지 정합니다.</p><a class="white-btn" href="request.html">상담 의뢰</a></article>
+<article><img src="assets/img/dining-s.webp" alt="" loading="lazy"><h3>주택 매매·임대</h3><p>(주)에스유부동산중개법인</p><p>고급빌라와 아파트, 단독주택의 매매와 임대를 중개합니다.</p><a class="white-btn" href="list.html?c=house-sale">주택 매물보기</a></article>
+<article><img src="assets/img/tower-s.webp" alt="" loading="lazy"><h3>빌딩·사무실</h3><p>(주)에스유부동산중개법인</p><p>통건물 매매와 사무실, 상가 임대를 중개합니다.</p><a class="white-btn" href="list.html?c=building">빌딩 매물보기</a></article></div></div></section>
+<section class="wide sec"><div class="title"><h2 class="en">List your <b>property</b></h2><p class="desc">내놓을 매물이나 찾는 조건을 알려 주세요.</p><a class="round-btn" href="request.html?who=own">내 매물 내놓기 →</a></div></section>
 </main>
 <footer id="footer"></footer>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

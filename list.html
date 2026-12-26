@@ -4,37 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전체 매물 | 리드앤·에스유부동산중개법인</title>
-<meta name="description" content="거래 유형, 종류, 지역, 금액으로 매물을 찾습니다.">
+<meta name="description" content="거래 형태, 종류, 지역, 가격으로 매물을 찾습니다.">
 <meta name="robots" content="noindex"><!-- 실제 매물과 회사 정보를 넣은 뒤 이 줄을 지우면 검색에 노출됩니다 -->
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Oswald:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body data-page="list">
 <header id="header"></header>
 <noscript><p class="sample-note">이 홈페이지는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
 <main>
-<div class="wrap page">
-<h1 id="list-title">전체 매물</h1>
-<details id="filter-box"><summary>상세검색</summary>
-<form id="filter">
-  <fieldset><legend>거래 유형</legend><div id="f-deal" style="display:contents"></div></fieldset>
-  <fieldset><legend>매물 종류</legend><div id="f-kind" style="display:contents"></div></fieldset>
-  <fieldset><legend>특징</legend><div id="f-type" style="display:contents"></div></fieldset>
-  <fieldset><legend>모아 보기</legend><label class="chip"><input type="checkbox" name="reco"><span>추천매물만</span></label><label class="chip"><input type="checkbox" name="fav"><span>관심매물만</span></label></fieldset>
-  <div class="row"><label class="field">지역<select name="gu"></select></label><label class="field">동<select name="dong"></select></label><label class="field">매매·전세·분양 금액<select name="price"></select></label><label class="field">월세<select name="rent"></select></label></div>
-  <div class="row last"><label class="field">검색어<input type="search" name="q" placeholder="예: 한남동 테라스"></label><button class="btn" type="submit">검색하기</button><button class="btn line reset" type="button">조건 초기화</button></div>
-</form></details>
-<div id="list-head"><p id="count" role="status"></p><label class="field">정렬<select id="sort"><option value="date">최근등록순</option><option value="name">매물명순</option><option value="price">금액 낮은순</option><option value="area">면적 넓은순</option></select></label></div>
-<div class="grid three" id="results"></div>
-<div id="empty" hidden><p></p><div><button class="btn reset" type="button">전체 매물 보기</button><a class="btn line" href="request.html">매물 찾기 의뢰</a></div></div>
-</div>
+<section class="banner"><h1 id="list-title">전체 매물</h1><p id="list-en">All properties</p></section>
+<form id="filter" class="wide"><div class="panel">
+<fieldset><legend>거래형태</legend><div class="checks" id="f-deal"></div></fieldset>
+<fieldset><legend>매물종류</legend><div class="checks" id="f-kind"></div></fieldset>
+<fieldset><legend>매물타입</legend><div class="checks" id="f-type"></div></fieldset>
+<fieldset><legend>모아보기</legend><div class="checks"><label><input type="checkbox" name="reco"><span>추천매물</span></label><label><input type="checkbox" name="fav"><span>관심매물</span></label></div></fieldset>
+<div class="row"><label>지역<select name="gu"></select></label><label>동<select name="dong"></select></label><label>매매·전세·분양 가격<select name="price"></select></label><label>월세<select name="rent"></select></label></div></div>
+<div class="panel go"><input class="inp" type="search" name="q" aria-label="검색어" placeholder="검색어를 입력하세요"><button class="solid" type="submit">검색하기</button><button class="ghost reset" type="button">조건 초기화</button></div></form>
+<div class="wide"><div class="list-head"><h2 class="en">Property <b>list</b></h2><div class="sorts" role="group" aria-label="정렬"><button type="button" data-sort="date">최근등록순</button><button type="button" data-sort="name">매물명순</button><button type="button" data-sort="price">가격낮은순</button><button type="button" data-sort="area">면적넓은순</button></div><p id="count" role="status"></p></div>
+<div class="grid" id="results"></div><div id="empty" hidden><p></p><div><button class="round-btn reset" type="button">전체 매물 보기</button><a class="round-btn" href="request.html">매물 찾기 의뢰</a></div></div></div>
 </main>
 <footer id="footer"></footer>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

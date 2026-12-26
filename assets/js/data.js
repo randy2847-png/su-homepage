@@ -15,7 +15,8 @@ window.LISTINGS = [
   { id: "S1011", title: "정원 딸린 분양 타운하우스", gu: "종로구", dong: "평창동", kind: "단독주택/타운하우스", types: ["테라스·정원", "대가족"], deals: [{ t: "분양", p: 270000 }], supply: 297, area: 221, rooms: 5, baths: 4, imgs: ["tower", "living", "meeting"], reco: false, date: "2026-12-17", desc: "세대마다 정원과 주차 공간이 있는 타운하우스 분양 건입니다." },
   { id: "S1012", title: "대로변 모서리 빌딩", gu: "강남구", dong: "논현동", kind: "빌딩/사무실/상가", types: ["전망"], deals: [{ t: "매매", p: 1850000 }], supply: 1980, area: 1420, rooms: 0, baths: 8, imgs: ["corner", "meeting", "curve"], reco: true, date: "2026-12-16", desc: "두 도로가 만나는 모서리 건물입니다. 임대 현황과 수익 자료는 상담에서 제공합니다." },
   { id: "S1013", title: "창 넓은 사무실 한 층", gu: "서초구", dong: "서초동", kind: "빌딩/사무실/상가", types: ["신축·리모델링"], deals: [{ t: "월세", d: 30000, m: 1200 }], supply: 396, area: 284, rooms: 3, baths: 2, imgs: ["meeting", "skyline", "loft"], reco: false, date: "2026-12-14", desc: "한 층을 단독으로 쓰는 사무실입니다. 회의실 세 개가 나뉘어 있습니다." },
-  { id: "S1014", title: "외관이 돋보이는 사옥형 건물", gu: "성동구", dong: "성수동", kind: "빌딩/사무실/상가", types: ["신축·리모델링"], deals: [{ t: "매매", p: 1240000 }, { t: "월세", d: 100000, m: 4800 }], supply: 1320, area: 985, rooms: 0, baths: 6, imgs: ["curve", "tower", "meeting"], reco: false, date: "2026-12-10", desc: "한 회사가 전체를 쓰기 좋은 사옥형 건물입니다." }
+  { id: "S1014", title: "외관이 돋보이는 사옥형 건물", gu: "성동구", dong: "성수동", kind: "빌딩/사무실/상가", types: ["신축·리모델링"], deals: [{ t: "매매", p: 1240000 }, { t: "월세", d: 100000, m: 4800 }], supply: 1320, area: 985, rooms: 0, baths: 6, imgs: ["curve", "tower", "meeting"], reco: false, date: "2026-12-10", desc: "한 회사가 전체를 쓰기 좋은 사옥형 건물입니다." },
+  { id: "S1015", title: "창 큰 신축 분양 빌라", gu: "용산구", dong: "한남동", kind: "고급빌라", types: ["신축·리모델링", "싱글·신혼"], deals: [{ t: "분양", p: 215000 }], supply: 142, area: 108, rooms: 3, baths: 2, imgs: ["table", "white", "dining"], reco: false, date: "2026-12-13", desc: "주방과 식당 쪽에 큰 창을 낸 신축 빌라 분양 세대입니다." }
 ];
 
 window.ARTICLES = [
