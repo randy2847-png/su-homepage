@@ -9,7 +9,6 @@ window.SITE = {
   instagram: "",
   blog: "",
   companies: [
-    { name: "(주)리드앤", ceo: "", bizNo: "" },
     { name: "(주)에스유부동산중개법인", ceo: "", bizNo: "", brokerNo: "" } // brokerNo: 중개사무소 등록번호
   ],
   // 실제 매물로 바꾼 뒤 false로 바꾸면 "예시" 표시가 사라집니다.

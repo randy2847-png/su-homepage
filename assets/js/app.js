@@ -3,7 +3,7 @@
   const S = window.SITE, L = window.LISTINGS, A = window.ARTICLES, N = window.NOTICES;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const page = document.body.dataset.page, params = new URLSearchParams(location.search), NAME = "리드앤·에스유부동산중개법인";
+  const page = document.body.dataset.page, params = new URLSearchParams(location.search), NAME = "에스유부동산중개법인";
   const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   const HOUSE = ["고급빌라", "고급아파트", "단독주택/타운하우스", "고급오피스텔"], BUILDING = "빌딩/사무실/상가";
   const PRESETS = {
@@ -25,14 +25,14 @@
   const copy = async s => { try { await navigator.clipboard.writeText(s); return true; } catch { const a = document.createElement("textarea"); a.value = s; a.style.cssText = "position:fixed;opacity:0"; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch { /* 아래에서 안내 */ } a.remove(); return ok; } };
 
   const cur = b => b ? ' aria-current="page"' : "", active = page === "list" ? params.get("c") : "";
-  const logo = k => `<img src="assets/img/logo-reid-${k}.png" alt="REID & Real estate consulting company" width="800" height="189"><img src="assets/img/logo-su-${k}.png" alt="SU Real estate agency company" width="900" height="178">`;
+  const logo = k => `<img src="assets/img/logo-su-${k}.png" alt="SU Real estate agency company" width="900" height="178">`;
   const SUB = [["company", "회사소개"], ["magazine", "읽을거리"], ["notice", "공지"]], sub = SUB.map(([k, n]) => `<a href="${k}.html"${cur(page === k)}>${n}</a>`).join("");
   $("#header").innerHTML = `${S.sampleListings ? '<p class="note">준비 중인 홈페이지입니다. 매물은 화면 확인용 예시이며 실제 매물이 아닙니다.</p>' : ""}<div class="wrap head"><a class="logos" href="index.html" aria-label="${NAME} 첫 화면">${logo("d")}</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">메뉴</button>
     <div id="menu"><nav class="main" aria-label="매물">${Object.entries(PRESETS).map(([k, v]) => `<a href="list.html?c=${k}"${cur(active === k)}>${v.name}</a>`).join("")}</nav><nav class="sub" aria-label="안내">${sub}<a href="list.html?fav=1">관심매물 <span class="favcount">0</span></a></nav><a class="btn" href="request.html">의뢰하기</a></div></div>`;
   const mb = $(".menu-btn"), menu = $("#menu"), setMenu = on => { menu.classList.toggle("open", on); mb.setAttribute("aria-expanded", on); mb.textContent = on ? "닫기" : "메뉴"; };
   mb.onclick = () => setMenu(!menu.classList.contains("open")); document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); mb.focus(); } });
   const tel = S.phone.replace(/[^\d+]/g, ""), call = tel ? `<a href="tel:${tel}">전화 ${esc(S.phone)}</a>` : "";
-  $("#footer").innerHTML = `<div class="wrap foot"><div><p class="en" lang="en">Reid &amp; Su</p>${S.companies.map(c => `<p><strong>${esc(c.name)}</strong>${[["대표", c.ceo], ["사업자등록번호", c.bizNo], ["중개사무소 등록번호", c.brokerNo]].filter(x => x[1]).map(x => `<span>${x[0]} ${esc(x[1])}</span>`).join("")}</p>`).join("")}${S.address ? `<p>${esc(S.address)}</p>` : ""}${S.email ? `<p><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>` : ""}</div>
+  $("#footer").innerHTML = `<div class="wrap foot"><div>${logo("t")}${S.companies.map(c => `<p><strong>${esc(c.name)}</strong>${[["대표", c.ceo], ["사업자등록번호", c.bizNo], ["중개사무소 등록번호", c.brokerNo]].filter(x => x[1]).map(x => `<span>${x[0]} ${esc(x[1])}</span>`).join("")}</p>`).join("")}${S.address ? `<p>${esc(S.address)}</p>` : ""}${S.email ? `<p><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>` : ""}</div>
     <nav aria-label="바닥글">${sub}<a href="request.html">의뢰하기</a>${call}${[["카카오톡", S.kakao], ["유튜브", S.youtube], ["인스타그램", S.instagram], ["블로그", S.blog]].filter(x => isUrl(x[1])).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join("")}<a href="credits.html">사진 출처</a></nav></div>`;
 
   const icon = d => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`, onFavList = page === "list" && params.get("fav") === "1";
