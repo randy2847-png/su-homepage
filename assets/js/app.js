@@ -53,7 +53,7 @@
       $("#reads").innerHTML = A.map(a => `<a href="magazine.html?id=${a.id}"><img src="assets/img/${a.img}-s.webp" alt="" loading="lazy"><strong>${esc(a.title)}</strong></a>`).join("");
       if (!L.length) {
         $(".finder").outerHTML = `<div class="acts">${contact()}</div>`; $(".quicklinks").remove(); $(".areas").remove(); $("#pick").closest("section").outerHTML = `<section class="state"><p class="wrap"><strong>매물을 준비하고 있습니다</strong>확인을 마친 매물부터 올리겠습니다.</p></section>`; $(".ask h2").textContent = "찾는 조건이나 내놓을 매물을 알려 주세요";
-        $$(".mark a").forEach((a, i) => { a.href = "request.html?" + ["who=buy", "who=rent", "kind=building"][i]; $("span", a).textContent = "상담 의뢰하기"; }); $(".mark").setAttribute("aria-label", "거래 목적으로 의뢰하기"); return;
+        $$(".mark a").forEach((a, i) => { a.href = "request.html?" + ["who=buy", "who=rent", "kind=building"][i]; $("span", a).textContent = ["매매 상담", "전월세 상담", "매매·임대 상담"][i]; }); $(".mark").setAttribute("aria-label", "거래 목적으로 의뢰하기"); return;
       }
       const n = f => L.filter(f).length;
       $("#n-sale").textContent = `${n(x => HOUSE.includes(x.kind) && has(x, "매매"))}건 보기`; $("#n-rent").textContent = `${n(x => HOUSE.includes(x.kind) && has(x, "전세", "월세"))}건 보기`; $("#n-build").textContent = `${n(x => x.kind === BUILDING)}건 보기`;
