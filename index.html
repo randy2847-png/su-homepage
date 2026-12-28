@@ -6,28 +6,28 @@
 <title>에스유부동산중개법인</title>
 <meta name="description" content="고급주택과 빌딩의 매매, 임대, 분양을 상담하고 중개합니다.">
 <meta name="robots" content="noindex"><!-- 실제 매물과 회사 정보를 넣은 뒤 이 줄을 지우면 검색에 노출됩니다 -->
-<meta name="theme-color" content="#21403a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="assets/css/style.css?v=12">
+<link rel="stylesheet" href="assets/css/style.css?v=13">
 </head>
 <body data-page="home">
 <header id="header"></header>
 <noscript><p class="note">이 홈페이지는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
 <main>
-<section class="hero"><div class="wrap"><div><h1>조건에 맞는 집과 빌딩을 함께 찾습니다</h1><p>에스유부동산중개법인이 고급주택과 빌딩의 매매, 전세, 월세, 분양을 중개합니다.</p>
-<form class="finder" action="list.html" role="search"><input name="q" type="search" aria-label="동네, 매물 이름, 매물번호" placeholder="동네, 매물 이름, 매물번호"><button type="submit">찾기</button></form><div class="quicklinks"><a href="list.html?c=presale">분양 매물</a><a href="list.html?type=펜트하우스">펜트하우스</a><a href="list.html?type=테라스·정원">테라스·정원</a><a href="list.html">전체 매물</a></div></div>
-<nav class="mark" aria-label="거래 목적으로 찾기"><a href="list.html?c=sale"><strong>집 사기</strong><span id="n-sale"></span></a><a href="list.html?c=rent"><strong>집 빌리기</strong><span id="n-rent"></span></a><a href="list.html?c=building"><img src="assets/img/tower.webp" alt=""><strong>빌딩·사무실</strong><span id="n-build"></span></a></nav></div></section>
-<section class="wrap sec"><div class="bar"><h2>추천 매물</h2><div class="seg" id="pick-tabs" role="tablist" aria-label="거래 유형"></div></div><div class="feature" id="pick" role="tabpanel"></div><p class="more"><a class="btn line" id="pick-more" href="list.html">더 보기</a></p></section>
-<section class="wrap sec areas"><img src="assets/img/loft.webp" alt="" loading="lazy"><div><h2>지역별 매물</h2><ul id="gus"></ul></div></section>
-<section class="firms"><div class="wrap"><div class="about"><div class="sign"><img src="assets/img/logo-su-t.png" alt="SU"></div><div><h2>(주)에스유부동산중개법인</h2><p>부동산 중개법인입니다. 매물을 확인하고 매매와 임대 계약을 중개합니다.</p><a class="btn" href="company.html">회사소개 보기</a></div></div></div></section>
-<section class="wrap sec"><h2>거래는 네 단계로 진행합니다</h2><ol class="steps"><li><strong>조건 정리</strong>목적, 예산, 지역, 일정을 함께 정합니다.</li><li><strong>현장 확인</strong>조건에 맞는 매물을 현장에서 확인합니다.</li><li><strong>서류 검토</strong>등기사항증명서와 건축물대장을 확인합니다.</li><li><strong>계약과 잔금</strong>조건을 조율하고 잔금일까지 안내합니다.</li></ol></section>
-<section class="wrap sec"><div class="bar"><h2>거래 전 확인 사항</h2><a href="magazine.html">글 모두 보기</a></div><div class="reads" id="reads"></div></section>
-<section class="ask"><div class="wrap"><div><h2>찾는 매물이 없으면 의뢰해 주세요</h2><p>적어 주신 조건으로 상담합니다.</p></div><div class="acts"><a class="btn gold" href="request.html">매물 의뢰하기</a><a class="btn line" href="request.html?who=own">내 매물 내놓기</a></div></div></section>
+<section class="wrap hero"><div class="intro"><h1>조건에 맞는 집과 빌딩을 함께 찾습니다</h1><p id="lead">질문 여섯 개에 답하면 상담할 내용이 한 문장으로 정리됩니다.</p><div id="start"></div></div>
+<div class="pick"><h2>어떤 일로 오셨나요?</h2><nav class="mark" aria-label="거래 목적 고르기"><a href="request.html?who=buy"><strong>집 사기</strong><span class="chev">매매 상담</span></a><a href="request.html?who=rent"><strong>집 빌리기</strong><span class="chev">전월세 상담</span></a><a href="request.html?kind=building"><img src="assets/img/tower.webp" alt="" width="1600" height="1067"><strong>빌딩·사무실</strong><span class="chev">매매·임대 상담</span></a></nav>
+<a class="own" href="request.html?who=own"><strong>내 매물 내놓기</strong><span class="chev">매매, 전세, 월세</span></a></div></section>
+<section class="wrap sec split" id="steps"><div><h2>상담부터 잔금까지 함께합니다</h2><p>거래는 네 단계로 진행합니다.</p></div><ol class="steps"><li><strong>조건 정리</strong><p>목적, 예산, 지역, 일정을 함께 정합니다.</p></li><li><strong>현장 확인</strong><p>조건에 맞는 매물을 현장에서 확인합니다.</p></li><li><strong>서류 검토</strong><p>등기사항증명서와 건축물대장을 확인합니다.</p></li><li><strong>계약과 잔금</strong><p>조건을 조율하고 잔금일까지 안내합니다.</p></li></ol></section>
+<section class="wrap sec" id="homes"></section>
+<section class="wrap sec split" id="areas" hidden><div><h2>지역별 매물</h2><p>구를 고르면 그 지역의 매물만 보여드립니다.</p></div><ul class="gus" id="gus"></ul></section>
+<section class="wrap sec"><div class="bar"><h2>거래 전에 확인하세요</h2><a href="magazine.html">글 모두 보기</a></div><div class="reads" id="reads"></div></section>
+<section class="wrap"><div class="firm"><div><h2>(주)에스유부동산중개법인</h2><p>매물을 확인하고 매매와 임대 계약을 중개합니다.</p><a class="btn" href="company.html">회사소개 보기</a></div><dl class="info" data-info></dl></div></section>
+<div class="dock"><a class="btn go" href="request.html">의뢰 시작하기</a></div>
 </main>
 <footer id="footer"></footer>
-<script src="assets/js/config.js?v=12"></script>
-<script src="assets/js/data.js?v=12"></script>
-<script src="assets/js/app.js?v=12"></script>
+<script src="assets/js/config.js?v=13"></script>
+<script src="assets/js/data.js?v=13"></script>
+<script src="assets/js/app.js?v=13"></script>
 </body>
 </html>
