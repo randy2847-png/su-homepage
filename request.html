@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Gothic+A1:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body data-page="request">
 <header id="header"></header>
@@ -20,15 +20,15 @@
 <div class="wrap"><div class="top"><h1>의뢰 내용을 적어 주세요</h1><p>별표(*) 항목은 꼭 적어 주세요. 나머지는 비워 두셔도 됩니다.</p></div><div class="ask-form"><form id="request">
 <fieldset class="full"><legend>의뢰 목적 *</legend><div class="chips"><label class="chip"><input type="radio" name="who" value="사려고 합니다" checked><span>사려고 합니다</span></label><label class="chip"><input type="radio" name="who" value="빌리려고 합니다"><span>빌리려고 합니다</span></label><label class="chip"><input type="radio" name="who" value="내놓으려고 합니다"><span>내놓으려고 합니다</span></label></div></fieldset><fieldset class="full"><legend>종류 *</legend><div class="chips"><label class="chip"><input type="radio" name="kind" value="아파트" checked><span>아파트</span></label><label class="chip"><input type="radio" name="kind" value="빌라"><span>빌라</span></label><label class="chip"><input type="radio" name="kind" value="단독주택"><span>단독주택</span></label><label class="chip"><input type="radio" name="kind" value="오피스텔"><span>오피스텔</span></label><label class="chip"><input type="radio" name="kind" value="빌딩·사무실·상가"><span>빌딩·사무실·상가</span></label><label class="chip"><input type="radio" name="kind" value="기타"><span>기타</span></label></div></fieldset><fieldset class="full"><legend>거래 유형 *</legend><div class="chips"><label class="chip"><input type="radio" name="deal" value="매매" checked><span>매매</span></label><label class="chip"><input type="radio" name="deal" value="전세"><span>전세</span></label><label class="chip"><input type="radio" name="deal" value="월세"><span>월세</span></label><label class="chip"><input type="radio" name="deal" value="분양"><span>분양</span></label></div></fieldset>
 <label class="f"><span><span id="place-label">원하는 지역</span> *</span><input name="place" placeholder="예: 용산구 한남동" required></label><label class="f">예산 또는 희망 가격<input name="budget" placeholder="예: 30억원 이내"></label>
-<label class="f">성함 *<input name="name" autocomplete="name" required></label><label class="f">연락처 *<input name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
+<label class="f">성함 *<input name="name" autocomplete="name" required></label><label class="f">연락처 *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
 <label class="f full">알려주실 내용<textarea name="memo" placeholder="방 개수, 입주 시기 등"></textarea></label><label class="agree full"><input type="checkbox" id="agree" required><span>상담을 위해 성함과 연락처를 사용하는 데 동의합니다. *</span></label>
 <div class="full"><button class="btn" id="send" type="submit">의뢰서 만들기</button><p class="hint" id="send-help"></p></div>
 <section id="done" tabindex="-1" hidden><h2>의뢰서를 복사해 보내 주세요</h2><p>아직 회사에 전달되지 않았습니다. 아래 내용을 담당자에게 보내야 접수됩니다.</p><pre id="summary"></pre><div class="acts"><button class="btn gold" id="copy-summary" type="button">의뢰서 복사</button><button class="btn line" id="edit-summary" type="button">내용 고치기</button></div></section></form>
 <aside class="side"><h2>진행 순서</h2><ol><li>목적, 예산, 지역, 일정을 함께 정합니다.</li><li>조건에 맞는 매물을 현장에서 확인합니다.</li><li>등기사항증명서와 건축물대장을 확인합니다.</li><li>조건을 조율하고 잔금일까지 안내합니다.</li></ol></aside></div></div>
 </main>
 <footer id="footer"></footer>
-<script src="assets/js/config.js?v=9"></script>
-<script src="assets/js/data.js?v=9"></script>
-<script src="assets/js/app.js?v=9"></script>
+<script src="assets/js/config.js?v=10"></script>
+<script src="assets/js/data.js?v=10"></script>
+<script src="assets/js/app.js?v=10"></script>
 </body>
 </html>

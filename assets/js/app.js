@@ -45,14 +45,14 @@
   const opts = (a, first) => `<option value="">${first}</option>` + a.map(o => Array.isArray(o) ? `<option value="${o[0]}">${o[1]}</option>` : `<option>${esc(o)}</option>`).join(""), GUS = [...new Set(L.map(x => x.gu))].sort();
 
   /* 매물이 하나도 없을 때 보여주는 안내 */
-  const contact = (tel ? `<a class="btn gold" href="tel:${tel}">전화 ${esc(S.phone)}</a>` : "") + `<a class="btn line" href="request.html">의뢰서 작성하기</a>`;
-  const soon = `<div class="soon"><h2>매물을 준비하고 있습니다</h2><p>확인을 마친 매물부터 올리겠습니다. 찾는 조건이나 내놓을 매물이 있으면 연락해 주세요.</p><div class="acts">${contact}</div></div>`;
+  const contact = (q = "") => (tel ? `<a class="btn gold" href="tel:${tel}">전화 상담 ${esc(S.phone)}</a>` : "") + `<a class="btn line" href="request.html${q}">의뢰서 작성하기</a>`;
+  const soon = (title, q) => `<div class="soon"><h2>${title}</h2><p>확인을 마친 매물부터 올리겠습니다. 찾는 조건을 알려 주시면 상담해 드립니다.</p><div class="acts">${contact(q)}</div></div>`;
 
   const pages = {
     home() {
       $("#reads").innerHTML = A.map(a => `<a href="magazine.html?id=${a.id}"><img src="assets/img/${a.img}-s.webp" alt="" loading="lazy"><strong>${esc(a.title)}</strong></a>`).join("");
       if (!L.length) {
-        $(".finder").outerHTML = `<div class="acts">${contact}</div>`; $(".quicklinks").remove(); $(".areas").remove(); $("#pick").closest("section").innerHTML = soon;
+        $(".finder").outerHTML = `<div class="acts">${contact()}</div>`; $(".quicklinks").remove(); $(".areas").remove(); $("#pick").closest("section").outerHTML = `<section class="state"><p class="wrap"><strong>매물을 준비하고 있습니다</strong>확인을 마친 매물부터 올리겠습니다.</p></section>`; $(".ask h2").textContent = "찾는 조건이나 내놓을 매물을 알려 주세요";
         $$(".mark a").forEach((a, i) => { a.href = "request.html?" + ["who=buy", "who=rent", "kind=building"][i]; $("span", a).textContent = "상담 의뢰하기"; }); $(".mark").setAttribute("aria-label", "거래 목적으로 의뢰하기"); return;
       }
       const n = f => L.filter(f).length;
@@ -64,7 +64,7 @@
       $("#gus").innerHTML = GUS.map(g => `<li><a href="list.html?gu=${encodeURIComponent(g)}">${g}<span>${n(x => x.gu === g)}건</span></a></li>`).join("");
     },
     list() {
-      if (!L.length) { const t = params.get("fav") === "1" ? "관심매물" : Object.hasOwn(PRESETS, active || "") ? PRESETS[active].name : "전체 매물"; $("#list-title").textContent = t; document.title = `${t} | ${NAME}`; $(".browse").outerHTML = soon; return; }
+      if (!L.length) { const t = params.get("fav") === "1" ? "관심매물" : Object.hasOwn(PRESETS, active || "") ? PRESETS[active].name : "전체 매물"; $("#list-title").textContent = t; document.title = `${t} | ${NAME}`; $(".browse").outerHTML = soon(params.get("fav") === "1" ? "아직 담을 수 있는 매물이 없습니다" : "매물을 준비하고 있습니다", { sale: "?who=buy", rent: "?who=rent", building: "?kind=building" }[active] || ""); return; }
       const form = $("#filter"), chips = (n, a) => a.map(v => `<label class="chip"><input type="checkbox" name="${n}" value="${v}"><span>${v}</span></label>`).join("");
       $("#f-deal").innerHTML = chips("deal", DEALS); $("#f-kind").innerHTML = chips("kind", KINDS); $("#f-type").innerHTML = chips("type", TYPES); form.gu.innerHTML = opts(GUS, "전체"); form.price.innerHTML = opts(PRICES, "전체"); form.rent.innerHTML = opts(RENTS, "전체");
       const dongs = () => { const v = form.dong.value; form.dong.innerHTML = opts([...new Set(L.filter(x => !form.gu.value || x.gu === form.gu.value).map(x => x.dong))].sort(), "전체"); form.dong.value = v; if (form.dong.selectedIndex < 0) form.dong.value = ""; };
@@ -105,8 +105,15 @@
       const form = $("#request"), E = form.elements, done = $("#done"), item = L.find(i => i.id === params.get("item"));
       if (item) { E.memo.value = `[${item.id}] ${item.title} 문의합니다.\n`; E.place.value = `${item.gu} ${item.dong}`; E.who.value = has(item, "매매", "분양") ? "사려고 합니다" : "빌리려고 합니다"; E.deal.value = item.deals[0].t; E.kind.value = { "고급빌라": "빌라", "고급아파트": "아파트", "단독주택/타운하우스": "단독주택", "고급오피스텔": "오피스텔" }[item.kind] || "빌딩·사무실·상가"; }
       const who = { own: "내놓으려고 합니다", buy: "사려고 합니다", rent: "빌리려고 합니다" }[params.get("who")]; if (who) E.who.value = who; if (params.get("who") === "rent") E.deal.value = "전세"; if (params.get("kind") === "building") E.kind.value = "빌딩·사무실·상가"; const own = () => { $("#place-label").textContent = E.who.value === "내놓으려고 합니다" ? "매물 위치" : "원하는 지역"; }; $$("[name=who]", form).forEach(r => r.addEventListener("change", own)); own();
-      $("#send").textContent = S.email ? "이메일로 보내기" : "의뢰서 만들기"; $("#send-help").textContent = S.email ? "누르면 이메일 앱이 열립니다. 보내기 전에 내용을 확인할 수 있습니다." : "입력한 내용은 서버로 전송하거나 저장하지 않습니다. 버튼을 누르면 의뢰서로 정리해 보여드립니다."; const ph = E.phone; ph.addEventListener("input", () => ph.setCustomValidity(""));
-      form.addEventListener("submit", e => { e.preventDefault(); if (!/^0\d{8,10}$/.test(ph.value.replace(/[\s-]/g, ""))) { ph.setCustomValidity("연락처를 010-0000-0000처럼 입력해 주세요."); ph.reportValidity(); return; }
+      $("#send").textContent = S.email ? "이메일로 보내기" : "의뢰서 만들기"; $("#send-help").textContent = S.email ? "누르면 이메일 앱이 열립니다. 보내기 전에 내용을 확인할 수 있습니다." : "입력한 내용은 서버로 전송하거나 저장하지 않습니다. 버튼을 누르면 의뢰서로 정리해 보여드립니다.";
+      /* 칸을 벗어날 때 검사하고, 오류는 그 칸 바로 아래에 보여줍니다 */
+      const RULES = { place: v => v ? "" : `${E.who.value === "내놓으려고 합니다" ? "매물 위치가" : "원하는 지역이"} 비어 있습니다. 구나 동 이름을 적어 주세요.`, name: v => v ? "" : "성함이 비어 있습니다. 상담할 때 부를 이름을 적어 주세요.", phone: v => !v ? "연락처가 비어 있습니다. 010-0000-0000처럼 적어 주세요." : /^0\d{8,10}$/.test(v.replace(/[\s-]/g, "")) ? "" : "연락처 형식이 다릅니다. 010-0000-0000처럼 적어 주세요.", agree: () => $("#agree").checked ? "" : "동의가 필요합니다. 내용을 확인하고 표시해 주세요." };
+      const field = k => k === "agree" ? $("#agree") : E[k], errOf = k => $(`#err-${k}`);
+      const check = k => { const f = field(k), m = RULES[k](f.value.trim()); errOf(k).textContent = m; m ? f.setAttribute("aria-invalid", "true") : f.removeAttribute("aria-invalid"); return !m; };
+      form.noValidate = true;
+      Object.keys(RULES).forEach(k => { const f = field(k); f.closest("label").insertAdjacentHTML(k === "agree" ? "afterend" : "beforeend", `<span class="err${k === "agree" ? " full" : ""}" id="err-${k}" aria-live="polite"></span>`); f.setAttribute("aria-describedby", `err-${k}`); f.addEventListener(k === "agree" ? "change" : "blur", () => { if (k === "agree" || f.value.trim() || errOf(k).textContent) check(k); }); f.addEventListener("input", () => { if (errOf(k).textContent) check(k); }); });
+      form.addEventListener("input", () => { done.hidden = true; });
+      form.addEventListener("submit", e => { e.preventDefault(); const bad = Object.keys(RULES).filter(k => !check(k)); if (bad.length) { done.hidden = true; field(bad[0]).focus(); return; }
         const text = [["의뢰 목적", "who"], ["성함", "name"], ["연락처", "phone"], [$("#place-label").textContent, "place"], ["종류", "kind"], ["거래 유형", "deal"], ["예산 또는 희망 가격", "budget"], ["알려주실 내용", "memo"]].map(([n, k]) => `${n}: ${E[k].value.trim() || "-"}`).join("\n"); $("#summary").textContent = text; done.hidden = false; if (S.email) location.href = `mailto:${S.email}?subject=${encodeURIComponent("의뢰 - " + E.name.value.trim())}&body=${encodeURIComponent(text)}`; done.scrollIntoView({ behavior: smooth, block: "center" }); done.focus({ preventScroll: true }); });
       $("#copy-summary").onclick = async () => toast(await copy($("#summary").textContent) ? "의뢰서를 복사했습니다." : "복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요."); $("#edit-summary").onclick = () => { done.hidden = true; E.name.focus(); };
     },
