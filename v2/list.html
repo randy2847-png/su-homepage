@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전체 매물 | 에스유부동산중개법인</title>
+<meta name="description" content="거래 유형, 종류, 지역, 가격으로 매물을 찾습니다.">
+<meta name="robots" content="noindex"><!-- 실제 매물과 회사 정보를 넣은 뒤 이 줄을 지우면 검색에 노출됩니다 -->
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
+</head>
+<body data-page="list">
+<header id="header"></header>
+<noscript><p class="note">이 홈페이지는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
+<main>
+<div class="wrap"><div class="top"><h1 id="list-title">전체 매물</h1></div><div class="browse"><details id="filter-box"><summary>조건으로 좁히기</summary><form id="filter">
+<label class="f">검색어<input type="search" name="q" placeholder="예: 한남동 테라스"></label><fieldset><legend>거래</legend><div class="chips" id="f-deal"></div></fieldset><fieldset><legend>종류</legend><div class="chips" id="f-kind"></div></fieldset>
+<label class="f">구<select name="gu"></select></label><label class="f">동<select name="dong"></select></label><label class="f">매매·전세·분양 가격<select name="price"></select></label><label class="f">월세<select name="rent"></select></label>
+<fieldset><legend>특징</legend><div class="chips" id="f-type"></div></fieldset><fieldset><legend>모아 보기</legend><div class="chips"><label class="chip"><input type="checkbox" name="reco"><span>추천</span></label><label class="chip"><input type="checkbox" name="fav"><span>관심매물</span></label></div></fieldset>
+<div class="acts"><button class="btn" type="submit">결과 보기</button><button class="btn line reset" type="button">초기화</button></div></form></details>
+<div><div class="res"><p id="count" role="status"></p><label>정렬<select id="sort"><option value="date">새로 올라온 순</option><option value="price">가격 낮은 순</option><option value="area">넓은 순</option></select></label></div><div class="grid" id="results"></div><div id="empty" hidden><p></p><div class="acts"><button class="btn reset" type="button">전체 매물 보기</button><a class="btn line" href="request.html">매물 의뢰하기</a></div></div></div></div></div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/js/config.js?v=4"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
+</body>
+</html>
